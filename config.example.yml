@@ -1,0 +1,117 @@
+# ═══════════════════════════════════════════════════════════════
+#  Traffic Simulator — Configuration
+# ═══════════════════════════════════════════════════════════════
+
+# Keywords that will be searched across engines
+keywords:
+  - "best python web scraping library"
+  - "curl cffi tutorial"
+  - "how to rotate proxies python"
+  - "selenium vs playwright 2024"
+  - "free proxy list socks5"
+  - "web traffic bot python"
+  - "python requests vs httpx"
+
+# Base target URL — traffic lands here
+target_url: "https://example.com"
+
+# ─── Sub-pages (pages) ─────────────────────────────────────────
+# Visitors will browse these after the landing page.
+# weight: relative probability of being picked (higher = more likely)
+# depth: how many sub-pages to visit in one session (randomly up to this)
+pages:
+  enabled: true
+  depth: 3                  # max sub-pages to visit per session
+  list:
+    - path: "/blog"
+      weight: 30
+    - path: "/blog/python-scraping"
+      weight: 20
+    - path: "/pricing"
+      weight: 15
+    - path: "/docs"
+      weight: 20
+    - path: "/about"
+      weight: 10
+    - path: "/contact"
+      weight: 5
+
+# ─── Run Mode ──────────────────────────────────────────────────
+# "once"  — run one cycle then exit
+# "loop"  — repeat cycles forever
+mode: "loop"
+
+# Total requests per cycle.
+# Set to 0 for INFINITE requests (runs until Ctrl+C)
+total_requests: 0
+
+# ─── Threads ───────────────────────────────────────────────────
+threads: 50
+
+# ─── Jitter delay between requests (seconds) ───────────────────
+# Real delay = random float between min and max
+jitter:
+  min: 2.0
+  max: 8.0
+  # Extra delay between sub-page hops within one session
+  page_min: 1.0
+  page_max: 4.0
+
+# ─── Search Engine Distribution (must sum to 100) ──────────────
+engines:
+  google: 60
+  bing: 20
+  duckduckgo: 12
+  yahoo: 5
+  ecosia: 3
+
+# ─── Proxy Settings ────────────────────────────────────────────
+proxy:
+  enabled: false           # false = direct requests, no proxy at all
+  rotate: true            # true = random, false = sequential round-robin
+  list:
+    - "http://user:pass@proxy1.example.com:8080"
+    - "http://user:pass@proxy2.example.com:8080"
+    - "socks5://user:pass@proxy3.example.com:1080"
+    - "socks5://proxy4.example.com:1080"
+
+# ─── IP Check ──────────────────────────────────────────────────
+ip_check:
+  enabled: true           # Print outbound IP before each request
+  service: "https://api.ipify.org?format=json"   # must return {"ip":"..."}
+
+# ─── Fingerprint Rotation ──────────────────────────────────────
+fingerprint:
+  rotate_user_agent: true
+  rotate_referrer: true
+  rotate_accept_language: true
+  rotate_viewport: true         # Adds Sec-CH-UA-* client hints
+  rotate_platform: true         # Windows / Mac / Linux / Android / iPhone
+  rotate_dnt: true              # Random Do-Not-Track header
+  rotate_connection: true       # keep-alive vs close
+
+  # curl_cffi browser impersonation (TLS + HTTP/2 fingerprint)
+  # chrome99, chrome100, chrome101, chrome104, chrome107, chrome110,
+  # chrome116, chrome119, chrome120, chrome123, chrome124,
+  # safari15_3, safari15_5, safari16, safari17_0,
+  # firefox99, firefox100, firefox102, edge99, edge101
+  impersonate_pool:
+    - "chrome120"
+    - "chrome119"
+    - "chrome116"
+    - "chrome110"
+    - "chrome107"
+    - "safari17_0"
+    - "safari16"
+    - "firefox102"
+    - "edge101"
+
+# ─── Logging ───────────────────────────────────────────────────
+logging:
+  level: "INFO"             # DEBUG | INFO | WARNING | ERROR
+  console: true
+  file:
+    enabled: true
+    path: "traffic_sim.log"
+    max_bytes: 5242880      # 5 MB per file before rotation
+    backup_count: 3         # keep 5 rotated backups
